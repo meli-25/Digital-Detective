@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from 'components.html' import suspect_card %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">КРУГ РАССЛЕДОВАНИЯ</span><h1>Подозреваемые</h1><p class="lead">Пять сотрудников. Проверьте доступ, показания и алиби каждого.</p></div><span class="count-label">5 досье</span></div>
+<div class="suspect-grid">{% for person in suspects %}{{ suspect_card(person) }}{% endfor %}</div>
+<div class="info-strip">Материалы поступают постепенно. Отсутствие показаний не подтверждает и не опровергает причастность.</div>
+{% endblock %}

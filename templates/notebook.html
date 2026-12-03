@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from 'components.html' import evidence_card %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</span><h1>Блокнот команды</h1><p class="lead">Факты, противоречия и вопросы, которые стоит задать.</p></div></div>
+<form class="panel editor" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><label for="name">Название команды</label><input id="name" name="name" value="{{ g.team.name }}" maxlength="60" required><label for="notes">Заметки расследования</label><p id="notes-help" class="field-help">Указывайте номера улик. Отделяйте наблюдения от предположений.</p><textarea id="notes" name="notes" rows="12" maxlength="12000" aria-describedby="notes-help" placeholder="E-001: операции выполнены с PC-04. Кому принадлежит устройство?">{{ g.team.notes }}</textarea><div class="form-actions"><button class="button dark" type="submit">Сохранить блокнот</button><span class="field-help">Сохранение по кнопке · этот браузер</span></div></form>
+<div class="section-heading"><h2>Избранные материалы</h2><span>{{ evidence|length }} сохранено</span></div><div class="evidence-grid">{% for item in evidence %}{{ evidence_card(item, g.saved) }}{% else %}<div class="panel muted">Откройте документ и нажмите «В избранное», чтобы добавить его сюда.</div>{% endfor %}</div>
+{% endblock %}

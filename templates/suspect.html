@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from 'components.html' import evidence_card %}
+{% block content %}
+<a class="back-link" href="{{ url_for('suspects') }}">Все подозреваемые</a>
+<div class="profile-header"><div class="identity {{ person.color }}"><span>{{ person.initials }}</span><small>ДОСЬЕ СОТРУДНИКА</small></div><div><span class="eyebrow">ЛИЧНОЕ ДЕЛО / TOMORROW LABS</span><h1>{{ person.name }}</h1><p class="lead">{{ person.role }} · {{ person.age }} лет</p><p>{{ person.summary }}</p></div></div>
+<div class="two-columns"><section class="panel"><span class="eyebrow">ДОСТУП И ОБСТОЯТЕЛЬСТВА</span><h2>Что известно</h2><dl class="facts"><dt>Доступ</dt><dd>{{ person.access }}</dd><dt>Основание для проверки</dt><dd>{{ person.reason }}</dd><dt>Заявленное алиби</dt><dd>{{ person.alibi }}</dd></dl></section><section class="panel"><span class="eyebrow">ПОКАЗАНИЯ СОТРУДНИКА</span><h2>Первое заявление</h2>{% if person.statement %}<blockquote>{{ person.statement }}</blockquote>{% else %}<div class="empty-state small"><span aria-hidden="true">▤</span><h3>Протокол ожидается</h3><p>Развёрнутые показания ещё не приобщены к делу.</p></div>{% endif %}</section></div>
+<div class="section-heading"><h2>Связанные материалы</h2><span>{{ evidence|length }} в деле</span></div>
+<div class="evidence-grid">{% for item in evidence %}{{ evidence_card(item, g.saved) }}{% else %}<div class="panel muted">Связанные документы пока не поступили.</div>{% endfor %}</div>
+{% endblock %}

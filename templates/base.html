@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151e29">
+  <title>{{ title }} · PHOENIX</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('overview') }}" aria-label="PHOENIX — обзор дела"><span class="brand-mark" aria-hidden="true">P<span>×</span></span><span>PHOENIX<small>INVESTIGATION BUREAU</small></span></a>
+    <div class="sidebar-case"><span class="eyebrow">АКТИВНОЕ РАССЛЕДОВАНИЕ</span><strong>Дело № 001</strong><span class="sidebar-muted">The Missing Code</span></div>
+    <nav aria-label="Разделы дела">
+      {% for endpoint, label, symbol in [('overview', 'Обзор дела', '▦'), ('suspects', 'Подозреваемые', '◎'), ('evidence', 'Материалы дела', '▤'), ('notebook', 'Блокнот команды', '✎'), ('theory', 'Версия команды', '◇')] %}
+      <a class="nav-item {{ 'active' if active == endpoint }}" href="{{ url_for(endpoint) }}" {% if active == endpoint %}aria-current="page"{% endif %}><span class="nav-symbol" aria-hidden="true">{{ symbol }}</span>{{ label }}{% if endpoint == 'suspects' %}<span class="nav-count">5</span>{% elif endpoint == 'evidence' %}<span class="nav-count">{{ evidence_count }}</span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-bottom"><div class="team-avatar" aria-hidden="true">{{ g.team['name'][:1] }}</div><div><a href="{{ url_for('notebook') }}">{{ g.team['name'] }}</a><small>Следственная группа</small></div></div>
+    <div class="sidebar-foot">TOMORROW LABS <span>ВЫМЫШЛЕННОЕ ДЕЛО</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div>База расследования <span class="breadcrumb">/</span> <strong>{{ title }}</strong></div><span class="stage-badge"><i aria-hidden="true"></i> Первичный сбор данных</span></header>
+    <main id="main">
+      {% for message in get_flashed_messages() %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="page-footer"><span>PHOENIX · Дело № 001</span><span>Учётная запись — зацепка. Вывод требует доказательств.</span></footer>
+  </div>
+</body>
+</html>

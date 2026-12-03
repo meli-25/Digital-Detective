@@ -1,0 +1,12 @@
+{% macro evidence_card(item, saved) %}
+<a class="evidence-card" href="{{ url_for('evidence_detail', evidence_id=item.id) }}">
+  <div class="card-meta"><span>{{ item.number }}</span><span>{{ item.kind }}</span>{% if item.id in saved %}<span class="saved-mark" aria-label="В избранном">★</span>{% endif %}</div>
+  <h3>{{ item.title }}</h3><p>{{ item.summary }}</p><span class="text-link">Открыть материал</span>
+</a>
+{% endmacro %}
+{% macro suspect_card(person) %}
+<a class="suspect-card" href="{{ url_for('suspect_detail', suspect_id=person.id) }}">
+  <div class="identity {{ person.color }}"><span class="identity-corners" aria-hidden="true"></span><span>{{ person.initials }}</span><small>ДОСЬЕ СОТРУДНИКА</small></div>
+  <div class="suspect-card-body"><span class="small-label">{{ person.age }} · TOMORROW LABS</span><h3>{{ person.name }}</h3><p>{{ person.role }}</p><span class="text-link">Открыть досье</span></div>
+</a>
+{% endmacro %}

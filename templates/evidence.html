@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from 'components.html' import evidence_card %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">АРХИВ / ДЕЛО № 001</span><h1>Материалы дела</h1><p class="lead">Ищите связи. Проверяйте время. Сохраняйте важное.</p></div><span class="count-label">{{ evidence_count }} документа</span></div>
+<form class="search-form" method="get"><label class="visually-hidden" for="q">Поиск по материалам</label><input id="q" type="search" name="q" value="{{ query }}" maxlength="200" placeholder="Имя, время, устройство или слово из документа"><button class="button dark" type="submit">Найти</button>{% if saved_only %}<input type="hidden" name="saved" value="1">{% endif %}</form>
+<div class="filter-row"><div class="tabs"><a class="{{ 'selected' if not saved_only }}" href="{{ url_for('evidence', q=query) }}">Все материалы</a><a class="{{ 'selected' if saved_only }}" href="{{ url_for('evidence', saved=1, q=query) }}">Избранное · {{ g.saved|length }}</a></div><span class="muted">Найдено: {{ evidence|length }}</span></div>
+{% if evidence %}<div class="evidence-grid">{% for item in evidence %}{{ evidence_card(item, g.saved) }}{% endfor %}</div>{% else %}<div class="panel empty-state"><span aria-hidden="true">⌕</span><h2>Материалы не найдены</h2><p>{% if query %}Попробуйте другое слово или уберите фильтр.{% else %}Отметьте важные документы, чтобы собрать их здесь.{% endif %}</p><a class="button outline" href="{{ url_for('evidence') }}">Показать все материалы</a></div>{% endif %}
+<div class="info-strip">Следующие материалы появятся после подготовки нового этапа расследования.</div>
+{% endblock %}
